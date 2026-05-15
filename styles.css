@@ -936,12 +936,11 @@ button.button--nav {
 }
 
 .applications-track {
-  width: 100%;
-  max-width: 1600px;
-  margin: 0 auto;
+  width: min(1600px, 100vw);
+  margin-left: calc((100% - min(1600px, 100vw)) / 2);
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 300px;
+  grid-auto-columns: 360px;
   gap: 24px;
   overflow-x: auto;
   scroll-behavior: smooth;
@@ -956,7 +955,7 @@ button.button--nav {
 
 .application-card {
   position: relative;
-  height: 300px;
+  height: 360px;
   padding: 0;
   display: block;
   overflow: hidden;
@@ -1802,6 +1801,40 @@ button.button--nav {
     grid-template-columns: 1fr;
   }
 
+  .cta-card {
+    gap: 34px;
+  }
+
+  .cta-card form {
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+
+  .footer-brand {
+    min-height: 106px;
+    gap: 32px;
+    padding: 0 28px;
+  }
+
+  .footer-logo,
+  .footer-logo img {
+    width: 92px;
+  }
+
+  .footer-brand h2 {
+    font-size: 21px;
+  }
+
+  .footer-links {
+    grid-template-columns: 0.8fr 1.35fr 1.1fr 1.35fr;
+    gap: 30px;
+    margin-top: 48px;
+  }
+
+  .footer-bottom nav {
+    gap: 28px;
+  }
+
   .zoom-preview {
     left: 48%;
   }
@@ -1997,6 +2030,11 @@ button.button--nav {
     flex-direction: column;
   }
 
+  .hero-actions .button,
+  .hero-actions .button--ghost {
+    width: 100%;
+  }
+
   .benefit-grid,
   .portfolio-grid,
   .catalogue-strip {
@@ -2031,7 +2069,8 @@ button.button--nav {
   .process-section,
   .testimonials-section,
   .portfolio-section,
-  .resources-section {
+  .resources-section,
+  .cta-section {
     padding: 56px 0;
   }
 
@@ -2055,7 +2094,7 @@ button.button--nav {
   .applications-track {
     padding-left: 14px;
     padding-right: 14px;
-    grid-auto-columns: calc(100vw - 28px);
+    grid-auto-columns: calc(100vw - 56px);
   }
 
   .testimonial-row {
@@ -2082,6 +2121,13 @@ button.button--nav {
     padding: 18px;
   }
 
+  .process-section br,
+  .portfolio-section br,
+  .cta-card br,
+  .resources-section br {
+    display: none;
+  }
+
   .process-tabs {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2093,13 +2139,41 @@ button.button--nav {
   .cta-card {
     width: var(--container);
     grid-template-columns: 1fr;
-    padding: 24px;
-    gap: 28px;
+    padding: 18px;
+    gap: 22px;
     border-radius: 18px;
   }
 
   .cta-card h2 {
     font-size: 28px;
+  }
+
+  .cta-card p,
+  .cta-card__copy small {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .cta-card form {
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .cta-card form .phone-field {
+    grid-template-columns: 68px 1fr;
+  }
+
+  .resource-list a {
+    min-height: auto;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .resource-list span {
+    justify-content: space-between;
+    width: 100%;
   }
 
   .footer {
@@ -2116,7 +2190,7 @@ button.button--nav {
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
-    padding: 24px;
+    padding: 20px;
   }
 
   .footer-brand h2 {
@@ -2229,6 +2303,13 @@ button.button--nav {
 
   .applications-track {
     padding-left: 16px;
+    padding-right: 16px;
+    grid-auto-columns: calc(100vw - 32px);
+  }
+
+  .testimonial-row {
+    padding-left: 16px;
+    padding-right: 16px;
     grid-auto-columns: calc(100vw - 32px);
   }
 }
